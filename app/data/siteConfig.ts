@@ -6,7 +6,7 @@ export const siteConfig = {
     openForWork: true,
     socials: [
         { label: "Github", url: "https://github.com/annoll", iconName: "github" },
-        { label: "Linkedin", url: "www.linkedin.com/in/nur-manggona-b0a37b297", iconName: "linkedin" },
+        { label: "Linkedin", url: "https://www.linkedin.com/in/nur-manggona-b0a37b297", iconName: "linkedin" },
         { label: "Email", url: "mailto:annolmanggona12@gmail.com", iconName: "email" }
     ]
 }

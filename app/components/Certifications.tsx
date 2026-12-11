@@ -4,7 +4,7 @@ import { Icons } from "./ui/icons";
 
 export default function Certifications() {
   return (
-    <section id="certs" className="space-y-3 scroll-mt-16">
+    <section id="certs" className="space-y-3 scroll-mt-20">
       {/* Section Header */}
       <div className="flex items-center justify-between">
         <h2 className="text-xs font-mono tracking-wider text-brand-muted uppercase">

@@ -4,7 +4,7 @@ import { TechCategory, TechSkill } from "../types";
 
 export default function TechStack() {
   return (
-    <section id="stack" className="space-y-4">
+    <section id="stack" className="space-y-4 scroll-mt-20">
       {/* Section Header */}
       <div className="flex items-center justify-between">
         <h2 className="text-xs font-mono tracking-wider text-brand-muted uppercase">

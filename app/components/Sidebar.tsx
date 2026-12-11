@@ -9,8 +9,8 @@ import Link from "next/link";
 const navItems = [
   { id: "about", label: "About", number: "00" },
   { id: "projects", label: "Projects", number: "01" },
-  { id: "certs", label: "Certifications", number: "03" },
-  { id: "stack", label: "Tech Stack", number: "04" },
+  { id: "certs", label: "Certifications", number: "02" },
+  { id: "stack", label: "Tech Stack", number: "03" },
 ];
 
 export default function Sidebar() {
