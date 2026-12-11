@@ -10,7 +10,7 @@ import TechStack from "./components/TechStack";
 
 export default function Home() {
   return (
-    <div className="max-w-5xl mx-auto px-6 py-10 lg:py-16 lg:flex lg:gap-16 items-start">
+    <div className="max-w-5xl mx-auto px-6 pt-20 pb-10 lg:py-16 lg:flex lg:gap-16 items-start">
       <FadeIn
         delay={0.1}
         className="w-full lg:w-1/3 lg:shrink-0 lg:sticky lg:top-16"
