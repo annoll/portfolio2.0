@@ -19,6 +19,7 @@
   --border-color: #e5e5e5;
   --text-muted: #666666;
   --text-main: #171717;
+  --spotlight-color: rgba(0, 0, 0, 0.05);
 }
 
 .dark {
@@ -27,7 +28,7 @@
   --border-color: #222222;
   --text-muted: #888888;
   --text-main: #ededed;
-
+  --spotlight-color: rgba(255, 255, 255, 0.08);
 }
 
 html {
@@ -53,11 +54,23 @@ body {
   width: 250px;
   height: 250px;
   background: radial-gradient(circle,
-      rgba(255, 255, 255, 0.15) 0%,
+      var(--spotlight-color) 0%,
       transparent 70%);
   pointer-events: none;
   border-radius: 50%;
+  opacity: 0;
   transition:
     top 0.05s,
-    left 0.05s;
+    left 0.05s,
+    opacity 0.3s ease;
+}
+
+@media (hover: hover) {
+  .spotlight-card:hover .spotlight-light {
+    opacity: 1;
+  }
+}
+
+.spotlight-card:active .spotlight-light {
+  opacity: 1;
 }

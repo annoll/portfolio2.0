@@ -7,10 +7,12 @@ import { projects } from "../data/projects";
 import { Icons } from "./ui/icons";
 import { Project } from "../types";
 import FadeUp from "./animations/FadeUp";
+import { useSpotlight } from "../hooks/useSpotlight";
 
 export default function Projects() {
   // State para sa napiling project na i-pe-preview
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const spotlight = useSpotlight();
 
   return (
     <section id="projects" className="space-y-4 scroll-mt-20">
@@ -29,9 +31,13 @@ export default function Projects() {
           <FadeUp key={project.id} delay={index * 75}>
             <motion.div
               onClick={() => setSelectedProject(project)}
-              whileHover={{ y: -2 }}
-              className="group block p-3.5 rounded-lg border border-brand-border bg-brand-card/40 hover:border-brand-muted/60 hover:bg-brand-card/70 cursor-pointer transition-all"
+              {...spotlight}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.975 }}
+              transition={{ type: "spring", stiffness: 400, damping: 30 }}
+              className="spotlight-card group block p-3.5 rounded-lg border border-brand-border bg-brand-card/40 hover:border-brand-muted/60 hover:bg-brand-card/70 cursor-pointer transition-all"
             >
+              <span className="spotlight-light" />
               <div className="flex flex-col sm:flex-row gap-4 items-start">
                 {/* Thumbnail Container */}
                 {project.imageSrc && (

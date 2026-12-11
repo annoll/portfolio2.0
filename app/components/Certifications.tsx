@@ -1,9 +1,13 @@
+"use client";
+
 import { certifications } from "../data/certifications";
 import { Certification } from "../types";
 import { Icons } from "./ui/icons";
 import FadeUp from "./animations/FadeUp";
+import { useSpotlight } from "../hooks/useSpotlight";
 
 export default function Certifications() {
+  const spotlight = useSpotlight();
   return (
     <section id="certs" className="space-y-3 scroll-mt-20">
       {/* Section Header */}
@@ -20,7 +24,11 @@ export default function Certifications() {
       <div className="space-y-2 font-mono text-xs">
         {certifications.map((cert: Certification, index: number) => (
           <FadeUp key={cert.id} delay={index * 75}>
-            <div className="p-3 rounded-lg border border-brand-border bg-brand-card/30 hover:border-neutral-700 transition-all flex items-center justify-between gap-4 group">
+            <div
+              {...spotlight}
+              className="spotlight-card p-3 rounded-lg border border-brand-border bg-brand-card/30 hover:border-brand-muted/60 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-between gap-4 group"
+            >
+              <span className="spotlight-light" />
               <div className="space-y-0.5">
                 <p className="text-brand-light font-sans font-medium text-sm group-hover:text-brand-light transition-colors">
                   {cert.title}
@@ -40,7 +48,7 @@ export default function Certifications() {
                     href={cert.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-brand-light hover:text-brand-light transition-colors"
+                    className="relative p-1.5 -m-1.5 rounded-md text-brand-muted hover:text-brand-light hover:bg-brand-card active:scale-90 transition-all"
                     title="View Credential"
                   >
                     <Icons.external className="w-3.5 h-3.5" />

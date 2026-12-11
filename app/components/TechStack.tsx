@@ -1,9 +1,13 @@
+"use client";
+
 import { techCategories } from "../data/techStacks";
 import { Icons } from "./ui/icons";
 import { TechCategory, TechSkill } from "../types";
 import FadeUp from "./animations/FadeUp";
+import { useSpotlight } from "../hooks/useSpotlight";
 
 export default function TechStack() {
+  const spotlight = useSpotlight();
   return (
     <section id="stack" className="space-y-4 scroll-mt-20">
       {/* Section Header */}
@@ -18,34 +22,36 @@ export default function TechStack() {
 
       <div className="space-y-3 font-mono text-xs">
         {techCategories.map((category: TechCategory, catIndex: number) => (
-          <FadeUp
-            key={category.title}
-            delay={catIndex * 75}
-            className="p-3 rounded-lg border border-brand-border bg-brand-card/30 space-y-2"
-          >
-            <h3 className="text-[11px] font-sans text-brand-muted uppercase tracking-wider">
-              {category.title}
-            </h3>
+          <FadeUp key={category.title} delay={catIndex * 75}>
+            <div
+              {...spotlight}
+              className="spotlight-card p-3 rounded-lg border border-brand-border bg-brand-card/30 space-y-2"
+            >
+              <span className="spotlight-light" />
+              <h3 className="text-[11px] font-sans text-brand-muted uppercase tracking-wider">
+                {category.title}
+              </h3>
 
-            <div className="flex flex-wrap gap-1.5">
-              {category.skills.map((skill: TechSkill, skillIndex: number) => {
-                const IconComponent = skill.iconName
-                  ? Icons[skill.iconName as keyof typeof Icons]
-                  : null;
-                return (
-                  <FadeUp
-                    key={skill.name}
-                    delay={catIndex * 75 + skillIndex * 45}
-                  >
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-brand-border bg-brand-card text-brand-light hover:border-brand-muted transition-colors text-[11px]">
-                      {IconComponent && (
-                        <IconComponent className="w-3 h-3 text-brand-muted shrink-0" />
-                      )}
-                      {skill.name}
-                    </span>
-                  </FadeUp>
-                );
-              })}
+              <div className="flex flex-wrap gap-1.5">
+                {category.skills.map((skill: TechSkill, skillIndex: number) => {
+                  const IconComponent = skill.iconName
+                    ? Icons[skill.iconName as keyof typeof Icons]
+                    : null;
+                  return (
+                    <FadeUp
+                      key={skill.name}
+                      delay={catIndex * 75 + skillIndex * 45}
+                    >
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-brand-border bg-brand-card text-brand-light hover:border-brand-muted active:scale-95 transition-all text-[11px]">
+                        {IconComponent && (
+                          <IconComponent className="w-3 h-3 text-brand-muted shrink-0" />
+                        )}
+                        {skill.name}
+                      </span>
+                    </FadeUp>
+                  );
+                })}
+              </div>
             </div>
           </FadeUp>
         ))}

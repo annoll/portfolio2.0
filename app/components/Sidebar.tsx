@@ -82,7 +82,7 @@ export default function Sidebar() {
                   href={item.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-brand-light transition-colors"
+                  className="hover:text-brand-light active:scale-90 transition-all"
                   title={item.label}
                 >
                   <IconComponent className="w-4 h-4" />
