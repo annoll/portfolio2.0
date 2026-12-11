@@ -13,7 +13,8 @@ export default function Certifications() {
       {/* Section Header */}
       <FadeUp className="flex items-center justify-between">
         <h2 className="text-xs font-mono tracking-wider text-brand-muted uppercase">
-          02 — Certifications
+          <span className="text-emerald-600 dark:text-emerald-400">02</span> —
+          Certifications
         </h2>
         <span className="text-xs font-mono text-brand-muted">
           {certifications.length} Completed
@@ -26,23 +27,30 @@ export default function Certifications() {
           <FadeUp key={cert.id} delay={index * 75}>
             <div
               {...spotlight}
-              className="spotlight-card p-3 rounded-lg border border-brand-border bg-brand-card/30 hover:border-brand-muted/60 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-between gap-4 group"
+              className="spotlight-card p-3 rounded-[14px] border border-brand-border bg-brand-card/30 hover:border-brand-muted/60 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-3 group"
             >
               <span className="spotlight-light" />
-              <div className="space-y-0.5">
-                <p className="text-brand-light font-sans font-medium text-sm group-hover:text-brand-light transition-colors">
+              {/* Issuer logo — puting tile para kita ang logo sa light at dark */}
+              {cert.logoSrc && (
+                <span className="w-9 h-9 shrink-0 rounded-[10px] border border-brand-border bg-white grid place-items-center">
+                  <img
+                    src={cert.logoSrc}
+                    alt=""
+                    className="w-[18px] h-[18px]"
+                  />
+                </span>
+              )}
+
+              <div className="space-y-0.5 flex-1 min-w-0">
+                <p className="text-brand-light font-sans font-medium text-sm">
                   {cert.title}
                 </p>
                 <p className="text-brand-muted text-[11px] font-mono">
-                  {cert.issuer}
+                  {cert.issuer} · {cert.year}
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 shrink-0">
-                <span className="text-brand-muted text-[11px]">
-                  {cert.year}
-                </span>
-
+              <div className="flex items-center shrink-0">
                 {cert.credentialUrl && cert.credentialUrl !== "#" && (
                   <a
                     href={cert.credentialUrl}

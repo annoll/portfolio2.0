@@ -13,7 +13,8 @@ export default function TechStack() {
       {/* Section Header */}
       <FadeUp className="flex items-center justify-between">
         <h2 className="text-xs font-mono tracking-wider text-brand-muted uppercase">
-          03 — Tech Stack
+          <span className="text-emerald-600 dark:text-emerald-400">03</span> —
+          Tech Stack
         </h2>
         <span className="text-xs font-mono text-brand-muted">
           Tools & Frameworks
@@ -25,7 +26,7 @@ export default function TechStack() {
           <FadeUp key={category.title} delay={catIndex * 75}>
             <div
               {...spotlight}
-              className="spotlight-card p-3 rounded-lg border border-brand-border bg-brand-card/30 space-y-2"
+              className="spotlight-card p-3 rounded-[14px] border border-brand-border bg-brand-card/30 space-y-2"
             >
               <span className="spotlight-light" />
               <h3 className="text-[11px] font-sans text-brand-muted uppercase tracking-wider">

@@ -5,7 +5,8 @@ export default function About() {
     <section id="about" className="space-y-4 scroll-mt-20">
       {/* Mobile-only header (nakatago sa desktop dahil nasa Sticky Sidebar na) */}
       <h2 className="text-xs font-mono tracking-wider text-brand-muted uppercase lg:hidden">
-        00 — About
+        <span className="text-emerald-600 dark:text-emerald-400">00</span> —
+        About
       </h2>
 
       {/* Main Bio Paragraph */}

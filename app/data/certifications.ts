@@ -6,13 +6,15 @@ export const certifications: Certification[] = [
         title: 'Responsive Web Design',
         issuer: 'freeCodeCamp',
         year: '2025',
-        credentialUrl: 'https://www.freecodecamp.org/certification/annol/responsive-web-design'
+        credentialUrl: 'https://www.freecodecamp.org/certification/annol/responsive-web-design',
+        logoSrc: '/images/freecodecamp.svg'
     },
     {
         id: 'google-ai-essentials',
-        title: 'Google Ai Essentials',
+        title: 'Google AI Essentials',
         issuer: 'Coursera',
         year: '2026',
-        credentialUrl: 'https://coursera.org/share/a369cc1397694db59ca4bece8c5b4e84'
+        credentialUrl: 'https://coursera.org/share/a369cc1397694db59ca4bece8c5b4e84',
+        logoSrc: '/images/coursera.svg'
     }
 ]

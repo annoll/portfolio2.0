@@ -24,7 +24,7 @@ export default function Sidebar() {
     <aside className="w-full lg:sticky lg:top-16 lg:h-[calc(100vh-8rem)] lg:flex lg:flex-col lg:justify-between mb-10 lg:mb-0">
       <div className="space-y-6">
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold tracking-tight text-brand-light">
+          <h1 className="text-3xl font-bold tracking-[-0.035em] text-brand-light">
             {profile.name}
           </h1>
           <p className="text-brand-muted text-sm font-mono">{profile.role}</p>
@@ -66,7 +66,10 @@ export default function Sidebar() {
       <div className="pt-6 lg:pt-0 space-y-4">
         {profile.openForWork && (
           <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-brand-border bg-brand-card text-[11px] font-mono text-emerald-600 dark:text-emerald-400 w-fit whitespace-nowrap">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+            <span className="relative flex w-1.5 h-1.5 shrink-0">
+              <span className="absolute inset-0 rounded-full bg-emerald-500 animate-ping opacity-75 motion-reduce:hidden"></span>
+              <span className="relative w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            </span>
             Open to Entry-Level & Freelance Roles
           </div>
         )}

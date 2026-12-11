@@ -6,6 +6,8 @@ import {
   FiExternalLink,
   FiSun,
   FiMoon,
+  FiArrowRight,
+  FiX,
 } from "react-icons/fi";
 import {
   SiTypescript,
@@ -27,6 +29,8 @@ export const Icons = {
   external: FiExternalLink,
   sun: FiSun,
   moon: FiMoon,
+  arrowRight: FiArrowRight,
+  close: FiX,
 
   typescript: SiTypescript,
   react: SiReact,
