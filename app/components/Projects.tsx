@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { projects } from "../data/projects";
 import { Icons } from "./ui/icons";
 import { Project } from "../types";
+import FadeUp from "./animations/FadeUp";
 
 export default function Projects() {
   // State para sa napiling project na i-pe-preview
@@ -13,73 +14,71 @@ export default function Projects() {
 
   return (
     <section id="projects" className="space-y-4 scroll-mt-20">
-      <div className="flex items-center justify-between">
+      <FadeUp className="flex items-center justify-between">
         <h2 className="text-xs font-mono tracking-wider text-brand-muted uppercase">
           01 — Featured Projects
         </h2>
         <span className="text-xs font-mono text-brand-muted">
           {projects.length} Works
         </span>
-      </div>
+      </FadeUp>
 
       {/* Project Cards List */}
       <div className="space-y-3">
         {projects.map((project: Project, index: number) => (
-          <motion.div
-            key={project.id}
-            onClick={() => setSelectedProject(project)}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.1 * index }}
-            whileHover={{ y: -2 }}
-            className="group block p-3.5 rounded-lg border border-brand-border bg-brand-card/40 hover:border-brand-muted/60 hover:bg-brand-card/70 cursor-pointer transition-all"
-          >
-            <div className="flex flex-col sm:flex-row gap-4 items-start">
-              {/* Thumbnail Container */}
-              {project.imageSrc && (
-                <div className="w-full sm:w-28 h-20 rounded border border-brand-border bg-brand-bg overflow-hidden relative shrink-0">
-                  <img
-                    src={project.imageSrc}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors flex items-center justify-center">
-                    <span className="text-[10px] font-mono bg-black/70 text-white px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
-                      Preview
+          <FadeUp key={project.id} delay={index * 75}>
+            <motion.div
+              onClick={() => setSelectedProject(project)}
+              whileHover={{ y: -2 }}
+              className="group block p-3.5 rounded-lg border border-brand-border bg-brand-card/40 hover:border-brand-muted/60 hover:bg-brand-card/70 cursor-pointer transition-all"
+            >
+              <div className="flex flex-col sm:flex-row gap-4 items-start">
+                {/* Thumbnail Container */}
+                {project.imageSrc && (
+                  <div className="w-full sm:w-28 h-20 rounded border border-brand-border bg-brand-bg overflow-hidden relative shrink-0">
+                    <img
+                      src={project.imageSrc}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors flex items-center justify-center">
+                      <span className="text-[10px] font-mono bg-black/70 text-white px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                        Preview
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Details */}
+                <div className="space-y-1.5 flex-1 w-full">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-semibold text-brand-light group-hover:text-emerald-500 dark:group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+                      {project.title}
+                    </h3>
+                    <span className="text-[10px] font-mono border border-brand-border px-1.5 py-0.5 rounded text-brand-muted">
+                      {project.category}
                     </span>
                   </div>
-                </div>
-              )}
 
-              {/* Details */}
-              <div className="space-y-1.5 flex-1 w-full">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-brand-light group-hover:text-emerald-500 dark:group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">
-                    {project.title}
-                  </h3>
-                  <span className="text-[10px] font-mono border border-brand-border px-1.5 py-0.5 rounded text-brand-muted">
-                    {project.category}
-                  </span>
-                </div>
+                  <p className="text-xs text-brand-muted leading-relaxed line-clamp-2">
+                    {project.description}
+                  </p>
 
-                <p className="text-xs text-brand-muted leading-relaxed line-clamp-2">
-                  {project.description}
-                </p>
-
-                {/* Tech Tags */}
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[10px] font-mono text-brand-muted bg-brand-card px-1.5 py-0.5 rounded border border-brand-border"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  {/* Tech Tags */}
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-[10px] font-mono text-brand-muted bg-brand-card px-1.5 py-0.5 rounded border border-brand-border"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </FadeUp>
         ))}
       </div>
 

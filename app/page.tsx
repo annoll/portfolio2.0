@@ -1,5 +1,6 @@
 import About from "./components/About";
 import FadeIn from "./components/animations/FadeIn";
+import FadeUp from "./components/animations/FadeUp";
 import Certificates from "./components/Certifications";
 import EducationPage from "./components/EducationPage";
 import MobileNav from "./components/MobileNav";
@@ -22,20 +23,16 @@ export default function Home() {
           <About />
         </FadeIn>
 
-        <FadeIn delay={0.3}>
-          <Projects />
-        </FadeIn>
-        <FadeIn delay={0.4}>
-          <Certificates />
-        </FadeIn>
-        <FadeIn delay={0.5}>
-          <TechStack />
-        </FadeIn>
+        <Projects />
+        <Certificates />
+        <TechStack />
 
-        <footer className="pt-6 border-t border-brand-border flex items-center justify-between text-xs font-mono text-brand-muted">
-          <p>Built with passion and curiosity.</p>
-          <p>© 2026 Annol</p>
-        </footer>
+        <FadeUp>
+          <footer className="pt-6 border-t border-brand-border flex items-center justify-between text-xs font-mono text-brand-muted">
+            <p>Built with passion and curiosity.</p>
+            <p>© 2026 Annol</p>
+          </footer>
+        </FadeUp>
       </main>
       <MobileNav />
     </div>
