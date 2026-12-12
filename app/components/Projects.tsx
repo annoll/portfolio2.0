@@ -109,7 +109,7 @@ export default function Projects() {
       </FadeUp>
 
       {/* Project Cards List */}
-      <div className="space-y-3">
+      <div className="space-y-4">
         {projects.map((project: Project, index: number) => (
           <FadeUp key={project.id} delay={index * 75}>
             <motion.div
@@ -127,17 +127,17 @@ export default function Projects() {
               whileHover={{ y: -3 }}
               whileTap={{ scale: 0.975 }}
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
-              className="spotlight-card group flex flex-col sm:flex-row gap-4 items-start p-3 rounded-[14px] border border-brand-border bg-brand-card/40 hover:border-brand-muted/60 hover:bg-brand-card/70 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-emerald-500"
+              className="spotlight-card group flex flex-col sm:flex-row gap-3.5 sm:gap-4 items-start -mx-3 p-3 rounded-[14px] hover:bg-brand-card/60 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-emerald-500"
             >
               <span className="spotlight-light" />
 
-              {/* Thumbnail: full-width sa phone, maliit sa gilid sa desktop */}
+              {/* Thumbnail: buong image (walang crop), full-width sa phone, nasa gilid sa desktop */}
               {project.imageSrc && (
-                <div className="w-full sm:w-36 aspect-[16/10] sm:aspect-[3/2] rounded-[10px] border border-brand-border bg-brand-bg overflow-hidden shrink-0">
+                <div className="w-full sm:w-40 rounded-[12px] ring-1 ring-black/5 dark:ring-white/[0.06] bg-brand-card overflow-hidden shrink-0">
                   <img
                     src={project.imageSrc}
                     alt=""
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="block w-full h-auto group-hover:scale-[1.03] transition-transform duration-500"
                   />
                 </div>
               )}
