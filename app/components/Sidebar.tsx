@@ -5,6 +5,7 @@ import { Icons } from "./ui/icons";
 import { siteConfig as profile, siteConfig } from "../data/siteConfig";
 import { useActiveSection } from "../hooks/useActiveSection";
 import Link from "next/link";
+import Image from "next/image";
 
 const navItems = [
   { id: "about", label: "About", number: "00" },
@@ -23,14 +24,25 @@ export default function Sidebar() {
   return (
     <aside className="w-full lg:sticky lg:top-16 lg:h-[calc(100vh-8rem)] lg:flex lg:flex-col lg:justify-between mb-10 lg:mb-0">
       <div className="space-y-6">
-        <div className="space-y-2">
-          <h1 className="text-[34px] lg:text-3xl leading-[1.05] font-bold tracking-[-0.035em] text-brand-light">
-            {profile.name}
-          </h1>
-          <p className="text-brand-muted text-sm font-mono">{profile.role}</p>
+        {/* Phone: nakagitna, photo sa taas. Desktop: photo sa tabi ng pangalan */}
+        <div className="flex flex-col items-center text-center gap-3.5 lg:flex-row lg:text-left">
+          <Image
+            src="/images/profile.webp"
+            alt={`${profile.name} profile photo`}
+            width={176}
+            height={176}
+            priority
+            className="w-[88px] h-[88px] lg:w-16 lg:h-16 rounded-full object-cover shrink-0 bg-neutral-200 dark:bg-neutral-700"
+          />
+          <div className="space-y-2">
+            <h1 className="text-[34px] lg:text-3xl leading-[1.05] font-bold tracking-[-0.035em] text-brand-light">
+              {profile.name}
+            </h1>
+            <p className="text-brand-muted text-sm font-mono">{profile.role}</p>
+          </div>
         </div>
 
-        <p className="text-xs text-brand-light leading-relaxed">
+        <p className="text-[13px] lg:text-xs text-brand-light leading-relaxed text-center lg:text-left mx-auto lg:mx-0 max-w-[32ch] lg:max-w-none">
           {profile.bio}
         </p>
 
@@ -63,7 +75,7 @@ export default function Sidebar() {
         </nav>
       </div>
 
-      <div className="pt-1 lg:pt-0 flex items-center justify-between gap-3 lg:block lg:space-y-4">
+      <div className="pt-1 lg:pt-0 flex flex-col items-center gap-3 lg:items-stretch lg:block lg:space-y-4">
         {profile.openForWork && (
           <div className="inline-flex items-center gap-2 lg:px-2.5 lg:py-1 lg:rounded-full lg:border lg:border-brand-border lg:bg-brand-card text-[11px] font-mono text-emerald-600 dark:text-emerald-400 w-fit whitespace-nowrap">
             <span className="relative flex w-1.5 h-1.5 shrink-0">
