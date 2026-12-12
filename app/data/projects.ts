@@ -6,7 +6,7 @@ export const projects: Project[] = [
         title: 'Nook',
         category: 'Mobile App',
         categoryTheme: 'emerald',
-        description: 'A offline personal finance app designed to help users track expenses, manage budgets, and build better money habits.',
+        description: 'An offline personal finance app designed to help users track expenses, manage budgets, and build better money habits.',
         tags: ['React Native', 'Expo SDK 55', 'SQLite', 'Nativewind'],
         imageSrc: '/images/nookapp.webp',
         githubUrl: 'https://github.com/annoll'

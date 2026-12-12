@@ -18,6 +18,7 @@ export interface Certification {
   issuer: string;
   year: string;
   credentialUrl?: string;
+  logoSrc?: string;
 }
 
 export interface TechSkill {

@@ -22,7 +22,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="p-1.5 rounded-md border border-brand-border bg-brand-card/60 text-brand-muted hover:text-brand-light transition-colors flex items-center justify-center"
+      className="p-1.5 rounded-md border border-brand-border bg-brand-card/60 text-brand-muted hover:text-brand-light active:scale-90 transition-all flex items-center justify-center"
       aria-label="Toggle theme"
       title={`Switch to ${isDark ? "light" : "dark"} mode`}
     >
