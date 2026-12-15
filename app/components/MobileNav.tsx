@@ -7,7 +7,7 @@ import {
   useReducedMotion,
   useScroll,
 } from "framer-motion";
-import { useTheme } from "next-themes";
+import { useThemeReveal } from "@/app/hooks/useThemeReveal";
 import { useActiveSection } from "../hooks/useActiveSection";
 import { siteConfig } from "../data/siteConfig";
 import { Icons } from "./ui/icons";
@@ -57,13 +57,12 @@ export default function MobileNav() {
   const { scrollYProgress } = useScroll();
   const reduceMotion = useReducedMotion();
 
-  const { setTheme, resolvedTheme } = useTheme();
+  const { toggle: toggleTheme, isDark } = useThemeReveal();
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
     () => false,
   );
-  const isDark = resolvedTheme === "dark";
 
   // Sukatin ang menu para alam ng island kung gaano kataas lalaki
   useEffect(() => {
@@ -298,7 +297,7 @@ export default function MobileNav() {
               {mounted && (
                 <button
                   type="button"
-                  onClick={() => setTheme(isDark ? "light" : "dark")}
+                  onClick={toggleTheme}
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs active:scale-95 transition-transform"
                 >
                   {isDark ? (
