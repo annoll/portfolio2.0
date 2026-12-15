@@ -45,41 +45,6 @@ export default function About() {
           enjoyable to use.
         </p>
       </div>
-
-      {/* Quick Info & Location Pills */}
-      <div className="flex flex-wrap gap-2 pt-1 font-mono text-[11px]">
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-brand-border bg-brand-card text-brand-light">
-          <svg
-            className="w-3 h-3 text-brand-muted"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="1.5"
-              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-            />
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="1.5"
-              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-            />
-          </svg>
-          Zamboanga City, PH
-        </div>
-
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-brand-border bg-brand-card text-brand-light">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-          BS Information Technology
-        </div>
-
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-brand-border bg-brand-card text-brand-light">
-          Focus: Web & Mobile Dev
-        </div>
-      </div>
     </section>
   );
 }
