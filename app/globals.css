@@ -56,6 +56,21 @@ body::before {
   mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 0%, transparent 75%);
 }
 
+/* Theme toggle: let the JS clip-path reveal drive the animation */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
 .spotlight-card {
   position: relative;
   overflow: hidden;
