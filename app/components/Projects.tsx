@@ -1,6 +1,7 @@
 // src/components/Projects.tsx
 "use client";
 
+import Image from "next/image";
 import React, { useEffect, useState, useSyncExternalStore } from "react";
 import {
   motion,
@@ -134,9 +135,12 @@ export default function Projects() {
               {/* Thumbnail: buong image (walang crop), full-width sa phone, nasa gilid sa desktop */}
               {project.imageSrc && (
                 <div className="w-full sm:w-40 rounded-[12px] ring-1 ring-black/5 dark:ring-white/[0.06] bg-brand-card overflow-hidden shrink-0">
-                  <img
+                  <Image
                     src={project.imageSrc}
                     alt=""
+                    width={project.imageWidth}
+                    height={project.imageHeight}
+                    sizes="(min-width: 640px) 160px, 100vw"
                     className="block w-full h-auto group-hover:scale-[1.03] transition-transform duration-500"
                   />
                 </div>
@@ -230,9 +234,12 @@ export default function Projects() {
               {/* Full Image Display */}
               {selectedProject.imageSrc && (
                 <div className="rounded-[14px] border border-brand-border overflow-hidden bg-brand-card flex items-center justify-center">
-                  <img
+                  <Image
                     src={selectedProject.imageSrc}
                     alt={selectedProject.title}
+                    width={selectedProject.imageWidth}
+                    height={selectedProject.imageHeight}
+                    sizes="(min-width: 640px) 640px, 100vw"
                     className="w-full h-auto max-h-80 object-contain"
                   />
                 </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { certifications } from "../data/certifications";
 import { Certification } from "../types";
 import { Icons } from "./ui/icons";
@@ -33,10 +34,12 @@ export default function Certifications() {
               {/* Issuer logo — puting tile para kita ang logo sa light at dark */}
               {cert.logoSrc && (
                 <span className="w-9 h-9 shrink-0 rounded-[10px] border border-brand-border bg-white grid place-items-center">
-                  <img
+                  <Image
                     src={cert.logoSrc}
                     alt=""
-                    className="w-[18px] h-[18px]"
+                    width={18}
+                    height={18}
+                    className="w-[18px] h-[18px] object-contain"
                   />
                 </span>
               )}
