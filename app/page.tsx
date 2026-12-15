@@ -23,9 +23,9 @@ export default function Home() {
           <About />
         </FadeIn>
 
+        <TechStack />
         <Projects />
         <Certificates />
-        <TechStack />
 
         <FadeUp>
           <footer className="pt-6 border-t border-brand-border flex items-center justify-between text-xs font-mono text-brand-muted">

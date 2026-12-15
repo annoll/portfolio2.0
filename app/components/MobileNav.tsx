@@ -14,9 +14,9 @@ import { Icons } from "./ui/icons";
 
 const navItems = [
   { id: "about", label: "About", number: "00" },
-  { id: "projects", label: "Projects", number: "01" },
-  { id: "certs", label: "Certifications", number: "02" },
-  { id: "stack", label: "Tech Stack", number: "03" },
+  { id: "stack", label: "Tech Stack", number: "01" },
+  { id: "projects", label: "Projects", number: "02" },
+  { id: "certs", label: "Certifications", number: "03" },
 ];
 const sectionIds = navItems.map((item) => item.id);
 

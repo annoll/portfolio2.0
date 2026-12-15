@@ -9,18 +9,15 @@ import Image from "next/image";
 
 const navItems = [
   { id: "about", label: "About", number: "00" },
-  { id: "projects", label: "Projects", number: "01" },
-  { id: "certs", label: "Certifications", number: "02" },
-  { id: "stack", label: "Tech Stack", number: "03" },
+  { id: "stack", label: "Tech Stack", number: "01" },
+  { id: "projects", label: "Projects", number: "02" },
+  { id: "certs", label: "Certifications", number: "03" },
 ];
 
+const sectionIds = navItems.map((item) => item.id);
+
 export default function Sidebar() {
-  const activeSection = useActiveSection([
-    "about",
-    "projects",
-    "certs",
-    "stack",
-  ]);
+  const activeSection = useActiveSection(sectionIds);
   return (
     <aside className="w-full lg:sticky lg:top-16 lg:h-[calc(100vh-8rem)] lg:flex lg:flex-col lg:justify-between mb-10 lg:mb-0">
       <div className="space-y-6">
