@@ -24,7 +24,7 @@ export const techCategories: TechCategory[] = [
       { name: 'PHP', iconName: 'php' },
       { name: 'Laravel', iconName: 'laravel' },
       { name: 'SQLite', iconName: 'sqlite' },
-      { name: 'Dexie.js' },
+      { name: 'Dexie.js', iconName: 'dexie' },
       { name: 'MySQL', iconName: 'mysql' },
       
     ],
@@ -36,9 +36,9 @@ export const techCategories: TechCategory[] = [
       { name: 'Git', iconName: 'git' },
       { name: 'GitHub', iconName: 'githubBrand' },
       { name: 'Python', iconName: 'python' },
-      { name: 'Canva' },
-      { name: 'Vercel' },
-      { name: 'Leaflet.js' },
+      { name: 'Canva', iconName: 'canva' },
+      { name: 'Vercel', iconName: 'vercel' },
+      { name: 'Leaflet.js', iconName: 'leaflet' },
     ],
   },
 ];
