@@ -8,6 +8,9 @@ export interface Project {
   description: string;
   tags: string[];
   imageSrc: string;
+  /** Intrinsic size of imageSrc, so next/image can reserve space (no layout shift) */
+  imageWidth: number;
+  imageHeight: number;
   githubUrl?: string;
   liveUrl?: string;
 }
