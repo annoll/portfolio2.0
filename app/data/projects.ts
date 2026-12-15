@@ -8,8 +8,19 @@ export const projects: Project[] = [
         categoryTheme: 'emerald',
         description: 'An offline personal finance app designed to help users track expenses, manage budgets, and build better money habits.',
         tags: ['React Native', 'Expo SDK 55', 'SQLite', 'Nativewind'],
-        imageSrc: '/images/nookapp.webp',
+        imageSrc: '/images/nook-showcase.webp',
         githubUrl: 'https://github.com/annoll'
+    },
+
+    {
+        id: 'pokedex',
+        title: 'Pokedex',
+        category: 'Web App',
+        categoryTheme: 'neutral',
+        description: 'A responsive Pokedex that lets users browse Pokemon by region, search by name, save favorites, and try a daily "Who\'s That Pokemon?" guessing encounter, using data from PokeAPI.',
+        tags: ['React', 'Vite', 'React Router', 'Axios', 'PokeAPI'],
+        imageSrc: '/images/pokedex.webp',
+        githubUrl: 'https://github.com/annoll/pokemon'
     },
 
     {
