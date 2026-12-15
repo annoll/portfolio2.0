@@ -1,4 +1,6 @@
 import React from "react";
+import { FiMapPin } from "react-icons/fi";
+import { LuGraduationCap } from "react-icons/lu";
 
 export default function About() {
   return (
@@ -12,10 +14,30 @@ export default function About() {
       {/* Main Bio Paragraph */}
       <div className="space-y-3 text-sm text-brand-light/90 leading-relaxed">
         <p>
-          I&apos;m an Information Technology graduate based in Zamboanga City,
-          Philippines. I enjoy creating simple, functional, and user-friendly
-          digital experiences. I like turning ideas into real products while
-          continuously improving my skills through every project I build.
+          I graduated with a{" "}
+          <LuGraduationCap
+            aria-hidden="true"
+            className="inline-block h-[1.1em] w-[1.1em] -translate-y-px align-middle text-brand-muted"
+          />{" "}
+          <strong className="font-medium text-brand-light">
+            BS in Information Technology
+          </strong>{" "}
+          from{" "}
+          <strong className="font-medium text-brand-light">
+            Western Mindanao State University
+          </strong>
+          , and I&apos;m based in{" "}
+          <FiMapPin
+            aria-hidden="true"
+            className="inline-block h-[1.05em] w-[1.05em] -translate-y-px align-middle text-brand-muted"
+          />{" "}
+          <strong className="font-medium text-brand-light">
+            Zamboanga City
+          </strong>
+          , Philippines. I enjoy creating simple, functional, and
+          user-friendly digital experiences. I like turning ideas into real
+          products while continuously improving my skills through every
+          project I build.
         </p>
         <p>
           I&apos;m passionate about learning new technologies, exploring
