@@ -246,18 +246,35 @@ export default function Projects() {
               <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-brand-border">
                 <TechTags tags={selectedProject.tags} />
 
-                {/* GitHub Action Button */}
-                {selectedProject.githubUrl && (
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl bg-brand-light text-brand-bg hover:opacity-90 active:scale-95 transition-all"
-                  >
-                    <Icons.github className="w-4 h-4" />
-                    View Source Code
-                  </a>
-                )}
+                {/* Action Buttons */}
+                <div className="flex flex-wrap items-center gap-2">
+                  {selectedProject.liveUrl && (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl bg-brand-light text-brand-bg hover:opacity-90 active:scale-95 transition-all"
+                    >
+                      <Icons.external className="w-4 h-4" />
+                      Live Demo
+                    </a>
+                  )}
+                  {selectedProject.githubUrl && (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl active:scale-95 transition-all ${
+                        selectedProject.liveUrl
+                          ? "border border-brand-border text-brand-light hover:bg-brand-card"
+                          : "bg-brand-light text-brand-bg hover:opacity-90"
+                      }`}
+                    >
+                      <Icons.github className="w-4 h-4" />
+                      View Source Code
+                    </a>
+                  )}
+                </div>
               </div>
             </motion.div>
           </motion.div>

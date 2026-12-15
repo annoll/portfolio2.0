@@ -20,7 +20,8 @@ export const projects: Project[] = [
         description: 'A responsive Pokedex that lets users browse Pokemon by region, search by name, save favorites, and try a daily "Who\'s That Pokemon?" guessing encounter, using data from PokeAPI.',
         tags: ['React', 'Vite', 'React Router', 'Axios', 'PokeAPI'],
         imageSrc: '/images/pokedex.webp',
-        githubUrl: 'https://github.com/annoll/pokemon'
+        githubUrl: 'https://github.com/annoll/pokemon',
+        liveUrl: 'https://pokedex-gilt-six-30.vercel.app/'
     },
 
     {
