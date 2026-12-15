@@ -20,6 +20,7 @@
   --text-muted: #666666;
   --text-main: #171717;
   --spotlight-color: rgba(0, 0, 0, 0.05);
+  --dot-color: rgba(0, 0, 0, 0.09);
 }
 
 .dark {
@@ -29,6 +30,7 @@
   --text-muted: #888888;
   --text-main: #ededed;
   --spotlight-color: rgba(255, 255, 255, 0.08);
+  --dot-color: rgba(255, 255, 255, 0.16);
 }
 
 html {
@@ -39,6 +41,19 @@ body {
   background-color: var(--color-brand-bg);
   color: var(--color-brand-light);
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Dot grid background: fixed, fades out toward the edges, never intercepts input */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 0%, transparent 75%);
 }
 
 /* Theme toggle: let the JS clip-path reveal drive the animation */
