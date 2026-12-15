@@ -17,8 +17,21 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: `${siteConfig.name} - ${siteConfig.role}`,
   description: siteConfig.bio,
+  openGraph: {
+    type: "website",
+    siteName: `${siteConfig.name} - Portfolio`,
+    title: `${siteConfig.name} - ${siteConfig.role}`,
+    description: siteConfig.bio,
+    locale: "en_PH",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} - ${siteConfig.role}`,
+    description: siteConfig.bio,
+  },
 };
 
 export default function RootLayout({

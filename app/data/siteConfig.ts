@@ -1,4 +1,13 @@
+// Vercel exposes the production domain at build time; falls back to localhost in dev.
+// Set NEXT_PUBLIC_SITE_URL in Vercel if a custom domain is added later.
+const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3000")
+
 export const siteConfig = {
+    url: siteUrl,
     name: "Annol",
     role: "Aspiring Web Developer",
     location: "Zamboanga City, PH",
