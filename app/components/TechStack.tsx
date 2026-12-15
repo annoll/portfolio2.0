@@ -13,7 +13,7 @@ export default function TechStack() {
       {/* Section Header */}
       <FadeUp className="flex items-center justify-between">
         <h2 className="text-xs font-mono tracking-wider text-brand-muted uppercase">
-          <span className="text-emerald-600 dark:text-emerald-400">03</span> —
+          <span className="text-emerald-600 dark:text-emerald-400">01</span> —
           Tech Stack
         </h2>
         <span className="text-xs font-mono text-brand-muted">

@@ -100,7 +100,7 @@ export default function Projects() {
     <section id="projects" className="space-y-4 scroll-mt-20">
       <FadeUp className="flex items-center justify-between">
         <h2 className="text-xs font-mono tracking-wider text-brand-muted uppercase">
-          <span className="text-emerald-600 dark:text-emerald-400">01</span> —
+          <span className="text-emerald-600 dark:text-emerald-400">02</span> —
           Featured Projects
         </h2>
         <span className="text-xs font-mono text-brand-muted">

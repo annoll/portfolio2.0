@@ -8,9 +8,11 @@ import {
   FiMoon,
   FiArrowRight,
   FiX,
+  FiWind,
 } from "react-icons/fi";
 import {
   SiTypescript,
+  SiJavascript,
   SiReact,
   SiNextdotjs,
   SiTailwindcss,
@@ -19,6 +21,11 @@ import {
   SiMysql,
   SiPython,
   SiPhp,
+  SiExpo,
+  SiHtml5,
+  SiCss,
+  SiGit,
+  SiGithub,
 } from "react-icons/si";
 
 export const Icons = {
@@ -33,6 +40,7 @@ export const Icons = {
   close: FiX,
 
   typescript: SiTypescript,
+  javascript: SiJavascript,
   react: SiReact,
   nextjs: SiNextdotjs,
   tailwind: SiTailwindcss,
@@ -41,4 +49,10 @@ export const Icons = {
   mysql: SiMysql,
   python: SiPython,
   php: SiPhp,
+  expo: SiExpo,
+  nativewind: FiWind,
+  html5: SiHtml5,
+  css3: SiCss,
+  git: SiGit,
+  githubBrand: SiGithub,
 };
