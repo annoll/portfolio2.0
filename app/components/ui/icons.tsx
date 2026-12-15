@@ -9,6 +9,7 @@ import {
   FiArrowRight,
   FiX,
   FiWind,
+  FiDatabase,
 } from "react-icons/fi";
 import {
   SiTypescript,
@@ -26,6 +27,9 @@ import {
   SiCss,
   SiGit,
   SiGithub,
+  SiCanva,
+  SiVercel,
+  SiLeaflet,
 } from "react-icons/si";
 
 export const Icons = {
@@ -55,4 +59,8 @@ export const Icons = {
   css3: SiCss,
   git: SiGit,
   githubBrand: SiGithub,
+  dexie: FiDatabase,
+  canva: SiCanva,
+  vercel: SiVercel,
+  leaflet: SiLeaflet,
 };
