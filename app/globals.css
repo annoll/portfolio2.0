@@ -41,6 +41,21 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* Theme toggle: let the JS clip-path reveal drive the animation */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
 .spotlight-card {
   position: relative;
   overflow: hidden;
