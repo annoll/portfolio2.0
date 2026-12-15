@@ -10,6 +10,22 @@ export const certifications: Certification[] = [
         logoSrc: '/images/freecodecamp.svg'
     },
     {
+        id: 'reactjs-for-beginners',
+        title: 'ReactJS for Beginners',
+        issuer: 'Simplilearn',
+        year: '2025',
+        credentialUrl: 'https://simpli-web.app.link/e/mJCTGOhtS8b',
+        logoSrc: '/images/simplilearn.png'
+    },
+    {
+        id: 'python-for-beginners',
+        title: 'Python for Beginners',
+        issuer: 'Simplilearn',
+        year: '2025',
+        credentialUrl: 'https://simpli-web.app.link/e/olYaPUvtS8b',
+        logoSrc: '/images/simplilearn.png'
+    },
+    {
         id: 'google-ai-essentials',
         title: 'Google AI Essentials',
         issuer: 'Coursera',
